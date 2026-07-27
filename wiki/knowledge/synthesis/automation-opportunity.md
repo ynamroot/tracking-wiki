@@ -4,7 +4,7 @@ type: synthesis
 status: current
 confidence: medium
 created: 2026-07-21
-updated: 2026-07-23
+updated: 2026-07-27
 sources:
   - SRC-20260721-practitioner-pain-points
   - SRC-20260721-avo
@@ -63,7 +63,7 @@ sources:
 - `OQ-002`: 첫 최소기능제품(MVP)이 낼 성과를 선택해야 한다.
 - `OQ-005`: 요소 지문 정확도와 안전 기준이 필요하다.
 - `OQ-008`: 평가 데이터셋이 필요하다.
-- `OQ-011`: 자동 발견·초안 생성에서 사람 승인 대기열이 새 병목이 되는 규모를 확인해야 한다.
+- `OQ-011` (해소, 2026-07-27): 자동 발견·초안 생성에서 사람 승인 대기열이 새 병목이 되는 규모는 어떠한가? → 대기열이 차면 사람은 무시하기 시작하고, 해법은 **자동 통과 기준을 만들어 사람에게 예외만 보내는 것**이다. 근거는 인접 도메인이고 트래킹 특화 처리량 수치는 공백이다. 자세한 내용은 [[human-approval-queue-patterns|사람 승인 대기열 패턴]]을 확인한다.
 - `OQ-012`: Amplitude의 AI 기반 계측 에이전트가 실제로 어느 정도 정확도를 내는지 확인해야 한다.
 - `OQ-013`: GitLab·Wikimedia 수준의 지속적 통합(CI) 강제를 상용 트래킹 플랜 도구를 쓰는 조직에도 이식할 수 있는지 확인해야 한다.
 - `OQ-014`: 행동데이터와 내부 서비스·비즈니스 데이터의 결합 분석을 개인정보·보안 요구를 지키며 구현하는 방법을 확인해야 한다.
@@ -78,6 +78,7 @@ sources:
 - [[mvp-outcome-options|MVP 성과 선택지]] - MVP 후보 비교
 - [[element-event-evidence|요소-이벤트 증거 모델]] - 핵심 artifact
 - [[industry-event-governance-practices|실운영 조직의 이벤트 계측 거버넌스 사례]] - 실제 조직의 강제 지점 사례
+- [[human-approval-queue-patterns|사람 승인 대기열 패턴]] - 자동 제안이 만드는 승인 병목과 완화 방식
 - [[behavioral-data-practitioners|행동데이터 운영 실무자]] - 잠재 고객 인터뷰의 원 고통 지도
 - [[key-terms|핵심 용어 해설]] - 반복 용어 풀이
 - [[research-confidence-map|연구 신뢰도 지도]] - 검증 수준

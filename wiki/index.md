@@ -26,6 +26,7 @@ description: 행동데이터 수집과 검증 도구의 문제, 시장, 경쟁 �
 
 새 문서가 생기거나 기존 문서의 결론이 바뀌면 이 섹션과 [[log|Wiki Log]]에 남긴다. 자세한 변경 이유와 반영 범위는 Wiki Log의 날짜별 항목을 기준으로 확인한다.
 
+- 2026-07-27 ingest - 사람 승인 대기열의 병목 사례를 반영해 [[human-approval-queue-patterns|사람 승인 대기열 패턴]]을 새로 만들고 `OQ-011`을 해소했다. 근거가 전부 트래킹 밖 도메인(보안 알림 분류, 대규모 코드 리뷰, 자동 라벨링)이라는 한계를 함께 기록했다.
 - 2026-07-27 ingest - 화면 캡처 개인정보 보호 관행을 반영해 [[screen-evidence-privacy|화면 증거의 개인정보 보호]]를 새로 만들고 `OQ-010`을 해소했다. 입력창 기본 마스킹과 사용자 기기 억제라는 업계 기본값, Amplitude가 밝힌 HTML 속성값 사각지대, 유럽·한국 규제의 보존 원칙을 정리했다.
 - 2026-07-27 ingest - 합성·봇 트래픽 격리 관행을 반영해 [[synthetic-traffic-isolation|합성 트래픽 격리 관행]]을 새로 만들고 `OQ-009`를 해소했다. 삭제형(Google Analytics 4·Mixpanel)과 태깅형(Snowplow)의 갈림길, 환경 분리를 바탕에 둔 다층 방어를 정리했다.
 - 2026-07-24 ingest - GitHub Issue로 중복 제출된 "스키마 레지스트리 후보 검토"를 Source 1건으로 통합 반영해 [[schema-and-data-contracts|스키마 및 데이터 계약]]·[[industry-event-governance-practices|실운영 조직의 이벤트 계측 거버넌스 사례]]에 Iglu·Confluent·자체 구현 비교와 당근마켓·Riskified 사례를 추가했다. 내부 티켓 번호와 미공개 제품 설계는 공개 범위에서 제외했다(`OQ-016` 신규).
@@ -67,6 +68,7 @@ description: 행동데이터 수집과 검증 도구의 문제, 시장, 경쟁 �
 - [[autonomous-traversal-evaluation|자율 순회 평가 기준]] - 웹 자동화 평가와 행동데이터 검증 평가의 차이를 정리한다.
 - [[synthetic-traffic-isolation|합성 트래픽 격리 관행]] - 자동 순회가 만드는 기계 이벤트를 실사용 데이터에서 떼어 내는 방법을 비교한다.
 - [[screen-evidence-privacy|화면 증거의 개인정보 보호]] - 화면을 증거로 남길 때의 마스킹 기본값, 보존 기한, 규제 요구를 정리한다.
+- [[human-approval-queue-patterns|사람 승인 대기열 패턴]] - 자동 제안이 늘어날 때 사람 승인이 병목이 되는 지점과 완화 방식을 정리한다.
 - [[industry-event-governance-practices|실운영 조직의 이벤트 계측 거버넌스 사례]] - GitLab, Wikimedia, Naver Series가 실제로 이벤트 정의를 강제하는 방식을 비교한다.
 
 ## 제품 종합
@@ -105,3 +107,4 @@ description: 행동데이터 수집과 검증 도구의 문제, 시장, 경쟁 �
 - [[source-schema-registry-candidate-comparison|스키마 레지스트리 후보 비교]] - Iglu·Confluent·자체 구현 라이선스·기능 비교와 당근마켓·Riskified 사례.
 - [[source-synthetic-traffic-isolation-practices|합성·봇 트래픽 격리 관행]] - 삭제형·태깅형·환경 분리의 세 갈래와 도구별 기본값.
 - [[source-screen-capture-privacy-practices|화면 캡처 개인정보 보호 관행]] - 세션 재생 도구의 마스킹 기본값·보존 기한과 유럽·한국 규제 요구.
+- [[source-human-approval-queue-bottleneck|사람 승인 대기열의 병목]] - 보안 알림 분류, 대규모 코드 리뷰, 자동 라벨링의 병목 사례와 완화 패턴.
