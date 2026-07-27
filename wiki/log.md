@@ -112,3 +112,7 @@ GitHub Issue #2(HTML)와 #3(PDF)로 같은 문서("스키마 레지스트리 후
 ## [2026-07-24] query | OQ-013(CI 강제 이식성) 해소
 
 기존 accepted 페이지([[industry-event-governance-practices|실운영 조직의 이벤트 계측 거버넌스 사례]], [[tracking-governance-platforms|트래킹 거버넌스 플랫폼]], [[avo|Avo]], [[amplitude-data|Amplitude Data]])만으로 답할 수 있는 분석형 질문이라 새 Source 없이 `OQ-013`을 해소했다. 결론: **부분 이식 가능** — 강제가 일어나는 위치가 자체 카탈로그 조직(조직 소유 git+CI)과 상용 도구 조직(벤더 SaaS 승인 워크플로·서버단 검증)에서 다르다. 기계적 강제·소유권 tier·삭제 보호라는 원리는 이식되나, 파일명=이벤트명 git 강제 같은 구체 메커니즘은 스키마 정의가 조직 소유 git에 있을 때만 성립하고, 상용 도구 조직은 벤더 내장 거버넌스(Enterprise 등급) 또는 플랜의 git 미러+자체 CI로만 유사 강제를 얻는다. `open-questions.md`와 [[industry-event-governance-practices]]의 미결 질문 절을 같은 변경에서 갱신했다. 초안 내용은 저장소에 기록하지 않았다.
+
+## [2026-07-27] ingest | 합성·봇 트래픽 격리 관행 반영 및 OQ-009 해소
+
+`SRC-20260727-synthetic-traffic-isolation-practices`를 ingest했다. Google Analytics 4, Mixpanel, Amplitude, Twilio Segment, Snowplow, ObservePoint의 공식 문서를 2026-07-27에 각각 재조회해 인용 문장을 대조했다. 새 지식 페이지 [[synthetic-traffic-isolation|합성 트래픽 격리 관행]]을 만들고, [[autonomous-traversal-evaluation|자율 순회 평가 기준]]의 미결 질문 절을 같은 변경에서 갱신했다. `OQ-009`를 해소했다 — 결론은 "환경 분리 → 접속 정보 필터 → 이벤트 전용 표시"의 다층 방어이며, 처리 방식은 삭제형(Google Analytics 4 자동 제외, Mixpanel `$ignore` 드롭)과 태깅형(Snowplow `spiders_and_robots` 부가 정보)으로 갈린다. 조사 입력에 있던 측정 업계 무효 트래픽 가이드라인 관련 claim은 원문이 로그인 뒤에 있어 인용 금지 규칙에 따라 전부 제외했고, 그 결과 "정상 사용자처럼 위장한 합성 트래픽" 대응은 해소 범위에 포함하지 않았다. 조사 노트 원문은 비공개 제품 함의가 섞여 있어 저장소에 보존하지 않았다.
