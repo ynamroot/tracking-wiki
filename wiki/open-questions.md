@@ -43,6 +43,7 @@ description: 아직 해결되지 않은 조사 질문, Source 간 모순, 제품
 - DataTrue와 Tag Inspector의 세부 기능·가격은 제출된 상용 도구 조사와 기존 secondary Source에는 있으나, 이번 official bundle에서는 claim-level로 확정하지 않았다. 제품 판단에 쓰려면 별도 primary Source 보강이 필요하다.
 - Amplitude 공식 문서 안에서도 이벤트 명명 규칙이 Title Case와 snake_case로 엇갈린다(`data-planning-playbook`/`analytics-tracking-practices` vs `event-taxonomy`). 어느 쪽이 최신 공식 권장인지 확인되지 않았다.
 - Naver Series 실패 사례([[industry-event-governance-practices|실운영 조직의 이벤트 계측 거버넌스 사례]])는 한 실무자의 단일 저자 연재 블로그로, 독립 검증된 회사 공식 사례가 아니다.
+- `SRC-20260724-schema-registry-candidate-comparison`이 인용한 "Confluent 공식 문서가 Avro를 원래 기본 형식으로 부르고 JSON Schema 하위 호환성 규칙을 다소 더 복잡하다고 명시한다"는 claim이 2026-07-27 재확인에서 확인되지 않았다. 재조회한 스키마 진화 문서와 개요 문서에는 그 표현이 없었고, 대신 Protobuf와 JSON Schema도 각자의 호환성 규칙으로 Avro처럼 진화시킬 수 있다는 취지의 서술이 있었다. 문서 판본 변경 가능성이 있어 기존 claim을 삭제하지 않고 [[schema-and-data-contracts|스키마 및 데이터 계약]]의 `모순` 절에 기록했다. 이 claim을 제품 판단에 쓰려면 재확인이 필요하다.
 
 ## Product Decisions Pending
 

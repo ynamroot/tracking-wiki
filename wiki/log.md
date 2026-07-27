@@ -140,3 +140,7 @@ GitHub Issue #2(HTML)와 #3(PDF)로 같은 문서("스키마 레지스트리 후
 ## [2026-07-27] ingest | 스키마 레지스트리 총소유비용 반영 및 OQ-016 부분 해소
 
 `SRC-20260727-schema-registry-tco`를 ingest했다. Confluent Schema Registry 개요·저장 구조 문서, Confluent Community License 자주 묻는 문서, Confluent Cloud Stream Governance 패키지 문서, Snowplow Limited Use License 자주 묻는 문서, 그리고 `bufbuild/buf`·`getsentry/json-schema-diff`·`IBM/jsonsubschema` 공개 저장소를 2026-07-27에 재조회해 대조했다. [[schema-and-data-contracts|스키마 및 데이터 계약]]에 라이선스·구축·운영 비용 비교 표와 근거를 추가하고, [[source-schema-registry-candidate-comparison|스키마 레지스트리 후보 비교 자료 요약]]의 미결 질문 절을 같은 변경에서 갱신했다. `OQ-016`을 부분 해소로 전환했다 — 비용 구조는 확정됐다(Confluent는 자체 호스팅 상용 운영이 라이선스상 무료지만 Kafka 운영이 전제되고, Iglu는 상용 운영에 상업 라이선스가 필요하며, 자체 구현은 버전 호환성 검사에 비용이 몰리는데 JSON Schema용 공개 도구가 미성숙한 반면 Protobuf는 `buf breaking`이 그 자리를 메운다). 정확한 달러 금액은 조직별 인건비·변경 빈도·기존 Kafka 보유 여부에 좌우돼 미해소로 남겼다. 공식 문서에서 확인되지 않은 Confluent Cloud 가격 수치와 1차 자료 미확인 대안 레지스트리는 제외했다. 이번 조사로 스키마 레지스트리 영역의 라이선스·요금 구간 최신성이 보강됐으나, `OQ-007`(공식 Source 확장)의 남은 항목은 이번 범위가 아니므로 상태를 바꾸지 않았다.
+
+## [2026-07-27] audit | Confluent 문서 인용 1건의 재확인 불일치 기록
+
+`OQ-016` 조사 중 Confluent 공식 문서를 재조회하다가, 기존 `SRC-20260724-schema-registry-candidate-comparison`이 인용한 "Avro를 원래 기본 형식으로 부르고 JSON Schema 하위 호환성 규칙을 다소 더 복잡하다고 명시한다"는 claim이 현재 문서(스키마 진화, 개요)에서 확인되지 않았다. 문서 판본이 바뀌었을 가능성이 있어 기존 claim을 삭제하지 않고 [[schema-and-data-contracts|스키마 및 데이터 계약]]의 `모순` 절과 [[open-questions|미결 질문]]의 Source Contradictions에 불일치를 기록했다. 형식 간 성숙도 차이라는 결론 자체는 자체 구현 쪽 도구 성숙도 근거로도 유지된다.
