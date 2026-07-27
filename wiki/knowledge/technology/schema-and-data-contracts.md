@@ -4,12 +4,13 @@ type: technology
 status: current
 confidence: high
 created: 2026-07-21
-updated: 2026-07-24
+updated: 2026-07-27
 sources:
   - SRC-20260721-schema-data-contracts
   - SRC-20260721-snowplow-dbt-data-quality-official
   - SRC-20260723-data-contract-ecosystem
   - SRC-20260724-schema-registry-candidate-comparison
+  - SRC-20260727-schema-registry-tco
 ---
 
 # 스키마 및 데이터 계약
@@ -32,12 +33,29 @@ sources:
 - Confluent Schema Registry 공식 문서는 Avro를 "원래 기본 형식"으로 부르고, JSON Schema의 하위 호환성 규칙은 "다소 더 복잡해" 별도 심화 절에서 다룬다고 명시한다 — 형식 간 성숙도 차이가 남아 있다. <sup>[🔗](#source-4)</sup>
 - Git 저장소를 레지스트리로 쓰는 자체 구현은 등록용 호출 창구(API)가 없어 코드 리뷰를 건너뛴 등록이 구조적으로 불가능하다는 장점이 있는 대신, 검증 규칙과 버전 호환성 검사를 직접 개발해야 한다. <sup>[🔗](#source-4)</sup>
 - Riskified 사례는 ksqlDB가 하류 스키마를 자동 생성하고 자사 명명 규칙과 충돌하는 명명 방식을 강제해 스키마 통제권을 잃은 뒤, Flink로 옮겨 source·sink 양쪽에 데이터 계약을 명시적으로 정의하는 구조로 재구축했다 — "도구가 스키마를 자동 생성해 주는 편의"가 조직의 통제 규칙과 충돌할 수 있다는 사례다. <sup>[🔗](#source-4)</sup>
+- Confluent Schema Registry는 Confluent Community License로 배포되며, 금지되는 것은 Confluent 제품과 경쟁하는 서비스형 제품을 제공하는 경우뿐이라 자체 호스팅 상용 운영은 무료다. 다만 보안 플러그인과 Schema Linking 같은 일부 기능에는 Enterprise 라이선스가 필요하다. <sup>[🔗](#source-5)</sup>
+- 같은 공식 문서는 Kafka가 저장 백엔드이며 기본 이름 `_schemas`인 단일 파티션 Kafka 토픽을 고가용성 기록 로그로 쓴다고 명시한다 — 라이선스가 무료여도 Kafka 클러스터 운영이 전제된다. <sup>[🔗](#source-5)</sup>
+- Confluent Cloud의 관리형 거버넌스 패키지는 Essentials(무료 구간에 스키마 100개, 최근 10분치 계보 조회, 서비스 수준 99.5%, 데이터 규칙 미포함)와 Advanced(스키마 20,000개, 최근 7일치 계보 조회, 서비스 수준 99.99%, 데이터 규칙 포함)로 나뉜다. <sup>[🔗](#source-5)</sup>
+- Snowplow Limited Use License Agreement는 비운영·비상업 용도로만 사용을 허용하고 상용 운영 배포에는 상업 라이선스를 요구한다. 버전 1.0은 2024년 1월, 1.1은 2024년 12월에 적용됐고 라이선스 변경 이전의 핵심 구성 요소는 Apache 2.0으로 배포됐다. <sup>[🔗](#source-5)</sup>
+- 자체 구현에서 비용이 몰리는 곳은 버전 호환성 검사다. JSON Schema용 공개 도구는 미성숙하다 — `getsentry/json-schema-diff`는 스스로를 진행 중인 도구라 소개하며 "명백히 파괴적인 변경을 찾는 최선의 노력 정도로 쓰고 그 이상은 기대하지 말라"고 적고 많은 JSON Schema 기능이 구현되지 않아 무시된다고 밝힌다. `IBM/jsonsubschema`는 스키마 진화 분석에 쓸 수 있다고 설명하면서도 아직 개발 초기 단계라고 밝힌다. <sup>[🔗](#source-5)</sup>
+- Protobuf를 쓰면 기성 도구가 있다. `bufbuild/buf`(Apache 2.0)의 `buf breaking` 명령은 현재 스키마를 이전 버전과 비교해 소스·JSON·전송 형식의 비호환을 표시한다. <sup>[🔗](#source-5)</sup>
 
 ## 작동 방식
 
 스키마를 먼저 강제하는 파이프라인(schema-first pipeline)은 전송 내용(payload)이 들어온 뒤 정상 경로와 실패 경로를 나눈다. 실패 경로는 데이터 유실을 줄이고 재처리 가능성을 남기지만, 운영 복잡도와 담당 소유권(ownership)을 요구한다. dbt 계약은 변환 단계(transform layer)에서 소비자가 보게 될 데이터 형태를 지키는 데 강하다. 행동데이터 화면 검증 제품은 이 하류 계약보다 앞에서 기대한 이벤트(expected event)가 생성됐는지를 봐야 한다.
 
 데이터 컨트랙트 생태계는 표준 계층(무엇을 어떻게 적을지 정의하는 ODCS·ODPS·Iglu 스키마 형식)과 강제 계층(배포 파이프라인 검증, 대상 창고별 파괴 여부 판단)으로 나뉜다. 표준만 채택하고 강제 계층을 붙이지 않으면 컨트랙트는 문서로만 남는다.
+
+레지스트리를 고를 때 드는 비용은 세 칸으로 나뉜다 — 라이선스, 운영, 그리고 직접 만들 때의 개발이다. 세 후보가 이 칸을 서로 다르게 채운다.
+
+| 방식 | 라이선스 | 구축 | 운영 |
+|---|---|---|---|
+| 자체 구현(JSON Schema) | 무료 | 높음 — 버전 호환성 검사를 직접 만들어야 하고 공개 도구가 미성숙하다 | 낮음 — Git 저장소와 지속적 통합만 |
+| 자체 구현(Protobuf) | 무료 | 낮음~중간 — `buf breaking`이 호환성 검사를 대신한다 | 낮음 |
+| Confluent Schema Registry 자체 호스팅 | 무료(핵심 기능) | 낮음 | 중간~높음 — Kafka 클러스터 운영이 전제된다 |
+| Snowplow Iglu Server | 상용 운영은 유료 | 낮음 | 중간 |
+
+표가 뜻하는 것은 이렇다. 직접 만드는 방식은 라이선스와 운영 비용을 거의 0으로 낮추는 대신 개발 비용을 앞에서 낸다. 그리고 그 개발 비용의 크기는 **스키마 형식 결정**이 좌우한다 — 이벤트 스키마를 JSON Schema로 가면 가장 미성숙한 지점(호환성 검사)과 정면으로 겹치고, Protobuf로 가면 기성 도구가 그 자리를 메운다. <sup>[🔗](#source-5)</sup>
 
 ## 평가 기준
 
@@ -54,7 +72,7 @@ sources:
 
 - 화면 요소 지문(UI element fingerprint)과 이벤트 스키마 버전(event schema version)을 어떤 계약으로 묶을 것인가?
 - 실패 이벤트 모델을 빠진 이벤트 증명(missing event proof)에도 적용할 수 있는가?
-- `OQ-016`: 자체 구현(Git-as-registry) 방식에서 검증 로직을 직접 만드는 데 드는 실제 개발·유지보수 비용은 얼마나 되는가? 기성 레지스트리(Iglu, Confluent) 대비 총소유비용(TCO) 비교가 필요하다.
+- `OQ-016` (부분 해소, 2026-07-27): 자체 구현(Git-as-registry) 방식의 실제 개발·유지보수 비용은 얼마나 되는가? 기성 레지스트리 대비 총소유비용은 어떠한가? → **비용 구조는 확정**됐다(위 표 참고). 자체 구현의 비용은 버전 호환성 검사에 몰리고 그 크기는 스키마 형식 결정이 좌우한다. **정확한 금액은 미해소** — 조직별 인건비, 스키마 변경 빈도, 기존 Kafka 보유 여부에 따라 달라진다.
 
 ## 제품 시사점
 
@@ -65,6 +83,7 @@ sources:
 - [[validation-layer-model|검증 계층 모델]] - contract 위치
 - [[element-event-evidence|요소-이벤트 증거 모델]] - 상류 증거
 - [[industry-event-governance-practices|실운영 조직의 이벤트 계측 거버넌스 사례]] - Iglu 스키마 레지스트리 운영 사례
+- [[source-schema-registry-tco|자료 요약: 스키마 레지스트리 총소유비용]] - 라이선스·구축·운영 비용의 1차 근거
 - [[key-terms|핵심 용어 해설]] - 반복되는 용어 풀이.
 
 ## 출처
@@ -73,3 +92,4 @@ sources:
 - <a id="source-2"></a>[[source-snowplow-dbt-data-quality-official|자료 요약: Snowplow와 dbt 공식 데이터 품질 문서]] - `SRC-20260721-snowplow-dbt-data-quality-official`
 - <a id="source-3"></a>[[source-data-contract-ecosystem|자료 요약: 데이터 컨트랙트 거버넌스·버저닝 생태계]] - `SRC-20260723-data-contract-ecosystem`
 - <a id="source-4"></a>[[source-schema-registry-candidate-comparison|자료 요약: 스키마 레지스트리 후보 비교]] - `SRC-20260724-schema-registry-candidate-comparison`
+- <a id="source-5"></a>[[source-schema-registry-tco|자료 요약: 스키마 레지스트리 총소유비용]] - `SRC-20260727-schema-registry-tco`
