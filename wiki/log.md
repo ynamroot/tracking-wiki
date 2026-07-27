@@ -116,3 +116,7 @@ GitHub Issue #2(HTML)와 #3(PDF)로 같은 문서("스키마 레지스트리 후
 ## [2026-07-27] ingest | 합성·봇 트래픽 격리 관행 반영 및 OQ-009 해소
 
 `SRC-20260727-synthetic-traffic-isolation-practices`를 ingest했다. Google Analytics 4, Mixpanel, Amplitude, Twilio Segment, Snowplow, ObservePoint의 공식 문서를 2026-07-27에 각각 재조회해 인용 문장을 대조했다. 새 지식 페이지 [[synthetic-traffic-isolation|합성 트래픽 격리 관행]]을 만들고, [[autonomous-traversal-evaluation|자율 순회 평가 기준]]의 미결 질문 절을 같은 변경에서 갱신했다. `OQ-009`를 해소했다 — 결론은 "환경 분리 → 접속 정보 필터 → 이벤트 전용 표시"의 다층 방어이며, 처리 방식은 삭제형(Google Analytics 4 자동 제외, Mixpanel `$ignore` 드롭)과 태깅형(Snowplow `spiders_and_robots` 부가 정보)으로 갈린다. 조사 입력에 있던 측정 업계 무효 트래픽 가이드라인 관련 claim은 원문이 로그인 뒤에 있어 인용 금지 규칙에 따라 전부 제외했고, 그 결과 "정상 사용자처럼 위장한 합성 트래픽" 대응은 해소 범위에 포함하지 않았다. 조사 노트 원문은 비공개 제품 함의가 섞여 있어 저장소에 보존하지 않았다.
+
+## [2026-07-27] ingest | 화면 캡처 개인정보 보호 관행 반영 및 OQ-010 해소
+
+`SRC-20260727-screen-capture-privacy-practices`를 ingest했다. Microsoft Clarity, Amplitude Session Replay, PostHog, Mixpanel의 공식 문서와 유럽 일반개인정보보호법 제5조, 개인정보보호법 제3조·제21조를 2026-07-27에 재조회해 대조했다. 새 지식 페이지 [[screen-evidence-privacy|화면 증거의 개인정보 보호]]를 만들고, [[element-event-evidence|요소-이벤트 증거 모델]]의 미결 질문 절을 같은 변경에서 갱신했다. `OQ-010`을 해소했다 — 업계 기본값은 "입력창 기본 마스킹 + 사용자 기기 억제"이고, 보존 기한은 요금제에 따라 30일~5년으로 벌어지지만 규제가 요구하는 것은 최소 수집·저장 제한·목적 달성 시 지체 없는 파기라는 원칙이다. Amplitude가 스스로 밝힌 "HTML 속성값은 어느 마스킹 수준에서도 가리지 않는다"는 예외를 사각지대로 기록했다. 조사 입력에 있던 FullStory·Hotjar·LogRocket의 마스킹 기본값과 세 도구의 보존 기한은 재조회에서 1차 자료로 확인되지 않아 저신뢰 표기 대신 전부 제외했다.

@@ -4,7 +4,7 @@ type: concept
 status: current
 confidence: medium
 created: 2026-07-22
-updated: 2026-07-22
+updated: 2026-07-27
 sources:
   - SRC-20260721-avo
   - SRC-20260721-amplitude-data-ampli
@@ -51,7 +51,7 @@ sources:
 
 - `OQ-005`: 실제 제품 개편에서 달성해야 할 정확도와 안전 기준은 무엇인가?
 - `OQ-008`: 대표 UI 변경 dataset을 어떻게 구성할 것인가?
-- `OQ-010`: 화면 증거(스크린샷)의 개인정보 마스킹과 보존 기한 관행·규제 요구는 무엇인가?
+- `OQ-010` (해소, 2026-07-27): 화면 증거(스크린샷)의 개인정보 마스킹과 보존 기한 관행·규제 요구는 무엇인가? → **입력창 기본 마스킹과 사용자 기기 억제가 업계 기본값**이고, 보존 기한은 요금제가 아니라 목적이 정한다. 자세한 내용은 [[screen-evidence-privacy|화면 증거의 개인정보 보호]]를 확인한다.
 
 ## 제품 시사점
 
@@ -60,6 +60,7 @@ sources:
 ## 관련 문서
 
 - [[autonomous-traversal-evaluation|자율 순회 평가 기준]] - 증거 수집 자동화
+- [[screen-evidence-privacy|화면 증거의 개인정보 보호]] - 화면 캡처를 증거로 쓸 때의 마스킹·보존 요건
 - [[schema-and-data-contracts|스키마 및 데이터 계약]] - 하류 계약 연결
 - [[key-terms|핵심 용어 해설]] - 요소 지문과 증거 용어 풀이
 
