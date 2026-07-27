@@ -128,3 +128,7 @@ GitHub Issue #2(HTML)와 #3(PDF)로 같은 문서("스키마 레지스트리 후
 ## [2026-07-27] ingest | 인공지능 계측 에이전트 비교 반영 및 OQ-012 부분 해소
 
 `SRC-20260727-ai-instrumentation-agents`를 ingest했다. Amplitude 공개 저장소(스킬 구성)와 기술 블로그(2026-03-27, PR 에이전트), PostHog 설치 문서, Segment 자동 계측 문서를 2026-07-27에 재조회해 대조했다. 새 지식 페이지 [[ai-instrumentation-agents|인공지능 계측 에이전트]]를 만들고, [[amplitude-data|Amplitude Data]]와 [[automation-opportunity|행동데이터 자동화 기회]]의 미결 질문 절, [[source-amplitude-avo-taxonomy-publishing|Amplitude taxonomy·Avo Publishing 자료 요약]]의 미결 질문 절을 같은 변경에서 갱신했다. `OQ-012`를 부분 해소로 전환했다 — 경쟁·보완 관계는 확정됐다(Amplitude 기능은 저장소 코드와 코드 변경분을 읽으므로 변경분이 없는 이미 배포된 화면의 누락은 구조적으로 볼 수 없고, 겹치는 지점은 이벤트 후보 발견 단계뿐이다). 운영 정확도는 공식·독립 어디에도 공개 수치가 없어 미해소로 남겼다. 재조회에서 확인되지 않은 인용 2건("코드에 넣을 정확한 삽입 위치 출력", "신뢰도 높은 이벤트만 자동 추가")과 개인 블로그의 주관적 체감 수치는 기록하지 않았다.
+
+## [2026-07-27] ingest | 행동데이터·내부 서비스 데이터 결합 방법 반영 및 OQ-014 해소
+
+`SRC-20260727-behavioral-internal-data-fusion`을 ingest했다. Snowplow 개인정보 가명화 기능 문서와 배포 형태 문서, RudderStack Profiles 제품 문서, 개인정보보호법 제28조의2·제28조의3을 2026-07-27에 재조회해 대조했다. 새 지식 페이지 [[behavioral-and-internal-data-fusion|행동데이터와 내부 데이터의 결합]]을 만들고, [[automation-opportunity|행동데이터 자동화 기회]]의 미결 질문 절과 [[source-prospect-interview-behavior-data-fusion|잠재 고객 인터뷰 자료 요약]]의 미결 질문 절을 같은 변경에서 갱신했다. `OQ-014`를 해소했다 — 기술적 답은 "결합할 원본 개인정보를 밖으로 내보내지 않는다"(수집 단계 결정적 가명화 + 데이터 창고 내 신원 해석 + 필요 시 고객 클라우드 내 파이프라인 배치)이고, 정책 갈림길은 결합 주체다(제28조의3은 서로 다른 개인정보처리자 간 결합만 지정 전문기관 수행·반출 승인 대상으로 삼는다). 공식 확인을 얻지 못한 claim 3건(서버사이드 개인정보 제거 전송, 유럽 개인정보보호이사회 구속 결정 3/2022, 데이터 클린룸·파생값 반출)은 제외했고, 소금값 보관 위치가 재식별 위험을 좌우한다는 점은 1차 자료 부재로 공백으로 남겼다.
