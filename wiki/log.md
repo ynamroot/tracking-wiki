@@ -104,3 +104,11 @@ Home 항목이 루트 링크가 아니라 `home` slug로 정렬되어 목록 최
 ## [2026-07-23] ingest | 잠재 고객 인터뷰 2건 최초 반영
 
 `SRC-20260723-prospect-interview-marketing-stack-review`와 `SRC-20260722-prospect-interview-behavior-data-fusion`을 ingest했다. 두 인터뷰 모두 회사명과 식별 가능한 구체 수치(비용, 이용자 규모 등)를 익명화했고, 제출자가 신빙성을 의심한 회의록의 "결정" 단정 문장은 제외했다. `reliability: secondary`로 분류했다 — AI 자동 회의록이고 참가자 동의 범위가 별도 문서화되지 않았기 때문이다. [[behavioral-data-practitioners|행동데이터 운영 실무자]], [[buyer-and-champion|구매자와 챔피언 가설]], [[automation-opportunity|행동데이터 자동화 기회]], [[mvp-outcome-options|MVP outcome 선택지]], [[research-confidence-map|연구 신뢰도 지도]]를 갱신했다. 행동데이터와 내부 서비스 데이터의 결합 분석 요구(`OQ-014` 신규)와 AI 분석 결과 신뢰성 우려(`OQ-015` 신규)를 새 조사 질문으로 열었다. `OQ-001`, `OQ-003`, `OQ-004`는 첫 정황을 얻었지만 표본이 적고 검증되지 않아 열림 상태를 유지했다.
+
+## [2026-07-24] ingest | 스키마 레지스트리 후보 비교 (GitHub Issue #2/#3 통합)
+
+GitHub Issue #2(HTML)와 #3(PDF)로 같은 문서("스키마 레지스트리 후보 검토")가 중복 제출됐다. `SRC-20260724-schema-registry-candidate-comparison` Source 1건으로 통합해 ingest했고, #3은 duplicate 사유로 `source:rejected` 처리했다. 원문 중 내부 티켓 번호, 1인칭 조직 결정 문구("자체 구현을 권고한다"), 제출자 스스로 "개인 설계안, 결정 사항 아님"으로 표시한 레지스트리 연동 자동화 도구 설계(원문 5절)는 PO와 협의해 공개 범위에서 제외했다 — `OPERATIONS.md` §6과 같은 공개 기록 원칙을 적용했다. 남긴 시장·기술 비교와 실운영 사례는 재조회로 사실 확인했으며, 확인되지 않거나 최신 사실과 다른 claim 2건(AWS Glue Schema Registry 언어 지원, Wikimedia 사전 조율 절차)은 제외하고 당근마켓 URL과 Riskified 1차 자료를 보강했다. [[schema-and-data-contracts|스키마 및 데이터 계약]](Iglu SLULA 라이선스, Confluent Avro/JSON Schema 성숙도 차이)와 [[industry-event-governance-practices|실운영 조직의 이벤트 계측 거버넌스 사례]](당근마켓, Riskified 사례 추가)를 갱신했다. `OQ-016`을 새로 열었다.
+
+## [2026-07-24] query | OQ-013(CI 강제 이식성) 해소
+
+기존 accepted 페이지([[industry-event-governance-practices|실운영 조직의 이벤트 계측 거버넌스 사례]], [[tracking-governance-platforms|트래킹 거버넌스 플랫폼]], [[avo|Avo]], [[amplitude-data|Amplitude Data]])만으로 답할 수 있는 분석형 질문이라 새 Source 없이 `OQ-013`을 해소했다. 결론: **부분 이식 가능** — 강제가 일어나는 위치가 자체 카탈로그 조직(조직 소유 git+CI)과 상용 도구 조직(벤더 SaaS 승인 워크플로·서버단 검증)에서 다르다. 기계적 강제·소유권 tier·삭제 보호라는 원리는 이식되나, 파일명=이벤트명 git 강제 같은 구체 메커니즘은 스키마 정의가 조직 소유 git에 있을 때만 성립하고, 상용 도구 조직은 벤더 내장 거버넌스(Enterprise 등급) 또는 플랜의 git 미러+자체 CI로만 유사 강제를 얻는다. `open-questions.md`와 [[industry-event-governance-practices]]의 미결 질문 절을 같은 변경에서 갱신했다. 초안 내용은 저장소에 기록하지 않았다.

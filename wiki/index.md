@@ -26,6 +26,7 @@ description: 행동데이터 수집과 검증 도구의 문제, 시장, 경쟁 �
 
 새 문서가 생기거나 기존 문서의 결론이 바뀌면 이 섹션과 [[log|Wiki Log]]에 남긴다. 자세한 변경 이유와 반영 범위는 Wiki Log의 날짜별 항목을 기준으로 확인한다.
 
+- 2026-07-24 ingest - GitHub Issue로 중복 제출된 "스키마 레지스트리 후보 검토"를 Source 1건으로 통합 반영해 [[schema-and-data-contracts|스키마 및 데이터 계약]]·[[industry-event-governance-practices|실운영 조직의 이벤트 계측 거버넌스 사례]]에 Iglu·Confluent·자체 구현 비교와 당근마켓·Riskified 사례를 추가했다. 내부 티켓 번호와 미공개 제품 설계는 공개 범위에서 제외했다(`OQ-016` 신규).
 - 2026-07-23 ingest - 익명화한 잠재 고객 인터뷰 2건을 처음 반영해 [[behavioral-data-practitioners|행동데이터 운영 실무자]], [[buyer-and-champion|구매자와 챔피언 가설]], [[automation-opportunity|행동데이터 자동화 기회]]를 갱신하고, 행동데이터·내부 서비스 데이터 결합 요구(`OQ-014`)와 AI 분석 신뢰성 우려(`OQ-015`)를 새로 열었다.
 - 2026-07-23 ingest - "4.3 참고 링크" 카탈로그의 신규 URL 24건을 반영해 [[industry-event-governance-practices|실운영 조직의 이벤트 계측 거버넌스 사례]]를 새로 만들고, [[avo|Avo]]·[[amplitude-data|Amplitude Data]]·[[schema-and-data-contracts|스키마 및 데이터 계약]]·[[tracking-governance-platforms|트래킹 거버넌스 플랫폼]]·[[automation-opportunity|행동데이터 자동화 기회]]를 보강했다.
 - 2026-07-22 update - 공개 문서의 절 이름을 한국어로 바꾸고(현재 종합·근거·모순·미결 질문·제품 시사점·관련 문서), 비전문가 가독성 규칙과 모든 페이지의 [[key-terms|핵심 용어 해설]] 링크를 도입했다.
@@ -97,3 +98,4 @@ description: 행동데이터 수집과 검증 도구의 문제, 시장, 경쟁 �
 - [[source-industry-event-governance-practices|실운영 조직의 이벤트 계측 거버넌스 사례]] - GitLab, Wikimedia, Naver Series의 이벤트 정의 강제·실패 사례.
 - [[source-prospect-interview-marketing-stack-review|잠재 고객 인터뷰 — 마케팅·분석 SaaS 스택 현황]] - 익명화한 고객사 A의 도구 학습 난도, 비용 상한, AI 분석 신뢰성 우려.
 - [[source-prospect-interview-behavior-data-fusion|잠재 고객 인터뷰 — 행동데이터와 내부 서비스 데이터 결합 요구]] - 익명화한 고객사 B의 결합 분석 요구와 자체 구축 전환 조건.
+- [[source-schema-registry-candidate-comparison|스키마 레지스트리 후보 비교]] - Iglu·Confluent·자체 구현 라이선스·기능 비교와 당근마켓·Riskified 사례.

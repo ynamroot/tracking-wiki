@@ -4,11 +4,12 @@ type: technology
 status: current
 confidence: high
 created: 2026-07-21
-updated: 2026-07-23
+updated: 2026-07-24
 sources:
   - SRC-20260721-schema-data-contracts
   - SRC-20260721-snowplow-dbt-data-quality-official
   - SRC-20260723-data-contract-ecosystem
+  - SRC-20260724-schema-registry-candidate-comparison
 ---
 
 # 스키마 및 데이터 계약
@@ -27,6 +28,10 @@ sources:
 - Bitol은 ODCS(YAML 기반, 버전 관리·강제용) 외에 Open Data Product Standard(ODPS, v1.0.0)도 함께 유지하며, ODCS 스펙은 3.1.0(2025-12-08)까지 총 7회 릴리스된 실제 릴리스 주기를 가진다. <sup>[🔗](#source-3)</sup>
 - 데이터 컨트랙트 버저닝은 추가적·하위 호환 변경을 우선하고, 파괴적 변경에는 신구 버전이 공존하는 전환 기간을 두는 것이 업계 관행이다. 컨트랙트는 "배포 파이프라인에서 검증돼야만 강제력이 있고, 문서로만 남으면 강제력이 없다." <sup>[🔗](#source-3)</sup>
 - Snowplow의 Iglu 스키마 버전(major-minor-patch)은 같은 변경이라도 대상 데이터 창고에 따라 파괴적 여부가 달라질 수 있다 — 예를 들어 필드를 필수에서 선택으로 바꾸는 변경은 Snowflake·BigQuery에서는 비파괴적이지만 Redshift에서는 파괴적이다. <sup>[🔗](#source-3)</sup>
+- 스키마 레지스트리(schema registry, 이벤트 스키마를 저장·조회하는 저장소)를 고를 때는 라이선스가 기능보다 먼저 갈림길이 된다. Iglu Server는 JSON Schema 전용 설계와 버저닝을 기본 제공해 기능은 가장 완결적이지만, 2024년 1월부터 적용된 Snowplow Limited Use License(SLULA)로 최신 버전의 상용(production) 사용에는 상업 라이선스가 필요하다. <sup>[🔗](#source-4)</sup>
+- Confluent Schema Registry 공식 문서는 Avro를 "원래 기본 형식"으로 부르고, JSON Schema의 하위 호환성 규칙은 "다소 더 복잡해" 별도 심화 절에서 다룬다고 명시한다 — 형식 간 성숙도 차이가 남아 있다. <sup>[🔗](#source-4)</sup>
+- Git 저장소를 레지스트리로 쓰는 자체 구현은 등록용 호출 창구(API)가 없어 코드 리뷰를 건너뛴 등록이 구조적으로 불가능하다는 장점이 있는 대신, 검증 규칙과 버전 호환성 검사를 직접 개발해야 한다. <sup>[🔗](#source-4)</sup>
+- Riskified 사례는 ksqlDB가 하류 스키마를 자동 생성하고 자사 명명 규칙과 충돌하는 명명 방식을 강제해 스키마 통제권을 잃은 뒤, Flink로 옮겨 source·sink 양쪽에 데이터 계약을 명시적으로 정의하는 구조로 재구축했다 — "도구가 스키마를 자동 생성해 주는 편의"가 조직의 통제 규칙과 충돌할 수 있다는 사례다. <sup>[🔗](#source-4)</sup>
 
 ## 작동 방식
 
@@ -49,6 +54,7 @@ sources:
 
 - 화면 요소 지문(UI element fingerprint)과 이벤트 스키마 버전(event schema version)을 어떤 계약으로 묶을 것인가?
 - 실패 이벤트 모델을 빠진 이벤트 증명(missing event proof)에도 적용할 수 있는가?
+- `OQ-016`: 자체 구현(Git-as-registry) 방식에서 검증 로직을 직접 만드는 데 드는 실제 개발·유지보수 비용은 얼마나 되는가? 기성 레지스트리(Iglu, Confluent) 대비 총소유비용(TCO) 비교가 필요하다.
 
 ## 제품 시사점
 
@@ -66,3 +72,4 @@ sources:
 - <a id="source-1"></a>[[source-schema-data-contracts|자료 요약: 스키마 및 데이터 계약 계층]] - `SRC-20260721-schema-data-contracts`
 - <a id="source-2"></a>[[source-snowplow-dbt-data-quality-official|자료 요약: Snowplow와 dbt 공식 데이터 품질 문서]] - `SRC-20260721-snowplow-dbt-data-quality-official`
 - <a id="source-3"></a>[[source-data-contract-ecosystem|자료 요약: 데이터 컨트랙트 거버넌스·버저닝 생태계]] - `SRC-20260723-data-contract-ecosystem`
+- <a id="source-4"></a>[[source-schema-registry-candidate-comparison|자료 요약: 스키마 레지스트리 후보 비교]] - `SRC-20260724-schema-registry-candidate-comparison`

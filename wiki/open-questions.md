@@ -29,9 +29,10 @@ description: 아직 해결되지 않은 조사 질문, Source 간 모순, 제품
 - [ ] `OQ-010` 화면 증거(스크린샷) 기반 검증에서 개인정보 마스킹과 보존 기한의 업계 관행·규제 요구는 무엇인가?
 - [ ] `OQ-011` 자동 발견·초안 생성 도구에서 사람 승인 대기열이 새 병목이 되는 규모와 이를 다룬 사례는 무엇인가?
 - [ ] `OQ-012` Amplitude의 AI 기반 계측 에이전트(`amplitude:taxonomy`, `instrumentation-agent`)는 실제 운영 환경에서 어느 정도 정확도로 이벤트 이름·삽입 위치를 제안하는가? 자율 순회 기반 계측 제안과 경쟁하거나 보완하는 지점은 무엇인가?
-- [ ] `OQ-013` GitLab·Wikimedia 수준의 CI 강제(파일명 일치, 삭제 방지, tier별 권한 분리)를 상용 트래킹 플랜 도구(Avo, Amplitude 등)를 쓰는 조직에도 이식할 수 있는가, 아니면 자체 이벤트 카탈로그를 가진 조직에만 적용 가능한가?
+- [x] `OQ-013` GitLab·Wikimedia 수준의 CI 강제(파일명 일치, 삭제 방지, tier별 권한 분리)를 상용 트래킹 플랜 도구(Avo, Amplitude 등)를 쓰는 조직에도 이식할 수 있는가, 아니면 자체 이벤트 카탈로그를 가진 조직에만 적용 가능한가? **부분 이식 가능**으로 해소(2026-07-24, 기존 accepted 페이지 분석). 강제가 일어나는 위치가 다르다 — GitLab·Wikimedia는 조직이 소유한 git 저장소의 CI(파일명=action 일치, 삭제 차단, tier 권한)에서, 상용 도구는 벤더 SaaS의 승인 워크플로(Avo Enterprise 필수 리뷰·강제 표준, Amplitude Data Governor)와 서버단 검증(RudderStack 위반 드롭)에서 강제한다. 기계적 강제·소유권 tier·삭제 보호라는 원리는 이식되지만, 파일명=이벤트명 git 강제 같은 구체 메커니즘은 스키마 정의가 조직 소유 git에 있을 때만 성립한다. 상용 도구 조직은 (1) 벤더 내장 거버넌스(대개 Enterprise 등급, git-기계적 보증보다 약함) 또는 (2) 플랜을 git에 미러링해 자체 CI를 붙이는 우회로만 유사 강제를 얻는다.
 - [ ] `OQ-014` 행동데이터와 내부 서비스·비즈니스 데이터(개인정보 포함 가능)를 결합 분석하려는 고객 요구가 확인됐다. 외부망 행동 분석 도구와 내부망 서비스 데이터 사이의 결합을 개인정보·보안 요구를 지키며 구현하는 기술적·정책적 방법은 무엇인가?
 - [ ] `OQ-015` AI 기반 분석 결과의 신뢰성(할루시네이션 우려)에 실무자가 자동화된 교차 검증 없이 사람이 직접 확인하고 있다는 정황이 나왔다. 업계에서 이 신뢰성 문제에 쓰는 자동 교차 검증 방법이나 관행은 무엇인가?
+- [ ] `OQ-016` 자체 구현(Git-as-registry) 방식에서 검증 로직을 직접 만드는 데 드는 실제 개발·유지보수 비용은 얼마나 되는가? 기성 레지스트리(Iglu, Confluent) 대비 총소유비용(TCO) 비교가 필요하다.
 
 ## Source Contradictions
 
@@ -62,3 +63,4 @@ description: 아직 해결되지 않은 조사 질문, Source 간 모순, 제품
 
 - 2026-07-22: `OQ-007`은 부분 해소로 전환했다. 공식 Source가 추가되고 `pricing-and-packaging`, `tracking-governance-platforms`, `research-confidence-map`에 반영됐지만 고객 구매 증거와 최신성 재확인은 남아 있다.
 - 2026-07-22: 상용 도구 조사 ingest에서 ObservePoint, Trackingplan, Heap, PostHog, Amplitude Visual Labeling, Mixpanel Autocapture, Google Tag Manager의 공식 문서 보강을 추가했다. `OQ-007`의 공식 Source 범위는 넓어졌지만 DataTrue/Tag Inspector의 세부 claim과 가격·tier 최신성은 남아 있다.
+- 2026-07-24: `OQ-013`을 해소했다. 기존 accepted 페이지([[industry-event-governance-practices]], [[tracking-governance-platforms]], [[avo]], [[amplitude-data]])만으로 답할 수 있는 분석형 질문이라 새 Source 없이 처리했다. 결론은 "부분 이식 가능" — 기계적 강제의 원리는 도구 무관하게 이식되나, 파일명=이벤트명 git 강제 같은 구체 메커니즘은 스키마 정의가 조직 소유 git에 있을 때만 성립하고, 상용 도구 조직은 벤더 내장 거버넌스(Enterprise 등급) 또는 플랜의 git 미러+자체 CI로만 유사 강제를 얻는다. [[industry-event-governance-practices]]의 미결 질문 절에도 반영했다.
