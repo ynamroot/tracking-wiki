@@ -26,6 +26,7 @@ description: 행동데이터 수집과 검증 도구의 문제, 시장, 경쟁 �
 
 새 문서가 생기거나 기존 문서의 결론이 바뀌면 이 섹션과 [[log|Wiki Log]]에 남긴다. 자세한 변경 이유와 반영 범위는 Wiki Log의 날짜별 항목을 기준으로 확인한다.
 
+- 2026-07-27 ingest - 인공지능 계측 에이전트 비교를 반영해 [[ai-instrumentation-agents|인공지능 계측 에이전트]]를 새로 만들고 `OQ-012`를 부분 해소했다. 코드 변경분을 읽는 방식과 실행 중 상호작용을 읽는 방식의 능력 경계를 정리했고, 운영 정확도는 공개 데이터가 없어 열어 두었다.
 - 2026-07-27 ingest - 사람 승인 대기열의 병목 사례를 반영해 [[human-approval-queue-patterns|사람 승인 대기열 패턴]]을 새로 만들고 `OQ-011`을 해소했다. 근거가 전부 트래킹 밖 도메인(보안 알림 분류, 대규모 코드 리뷰, 자동 라벨링)이라는 한계를 함께 기록했다.
 - 2026-07-27 ingest - 화면 캡처 개인정보 보호 관행을 반영해 [[screen-evidence-privacy|화면 증거의 개인정보 보호]]를 새로 만들고 `OQ-010`을 해소했다. 입력창 기본 마스킹과 사용자 기기 억제라는 업계 기본값, Amplitude가 밝힌 HTML 속성값 사각지대, 유럽·한국 규제의 보존 원칙을 정리했다.
 - 2026-07-27 ingest - 합성·봇 트래픽 격리 관행을 반영해 [[synthetic-traffic-isolation|합성 트래픽 격리 관행]]을 새로 만들고 `OQ-009`를 해소했다. 삭제형(Google Analytics 4·Mixpanel)과 태깅형(Snowplow)의 갈림길, 환경 분리를 바탕에 둔 다층 방어를 정리했다.
@@ -52,6 +53,7 @@ description: 행동데이터 수집과 검증 도구의 문제, 시장, 경쟁 �
 - [[tracking-governance-platforms|트래킹 거버넌스 플랫폼]] - Segment, mParticle, RudderStack 등 수집 규칙 관리 제품을 비교한다.
 - [[avo|Avo]] - 트래킹 플랜, 코드 생성, 실제 데이터 검사 기능을 가진 직접 경쟁사다.
 - [[amplitude-data|Amplitude Data]] - Amplitude Data와 Ampli의 업무 흐름을 정리한다.
+- [[ai-instrumentation-agents|인공지능 계측 에이전트]] - 계측을 자동으로 제안하는 도구가 무엇을 읽고 무엇을 못 보는지 비교한다.
 - [[tag-audit-and-qa-tools|태그 감사 및 QA 도구]] - 웹 순회, 시나리오 검사, 실제 트래픽 감시 제품군을 비교한다.
 - [[autocapture-and-tag-manager-layer|오토캡처와 태그매니저 계층]] - 자동 행동 수집과 태그 설정 도구의 장단점을 정리한다.
 - [[pricing-and-packaging|가격과 패키징 비교]] - 공식 자료 기준 가격, 요금 구간, 추가 기능 구조를 비교한다.
@@ -108,3 +110,4 @@ description: 행동데이터 수집과 검증 도구의 문제, 시장, 경쟁 �
 - [[source-synthetic-traffic-isolation-practices|합성·봇 트래픽 격리 관행]] - 삭제형·태깅형·환경 분리의 세 갈래와 도구별 기본값.
 - [[source-screen-capture-privacy-practices|화면 캡처 개인정보 보호 관행]] - 세션 재생 도구의 마스킹 기본값·보존 기한과 유럽·한국 규제 요구.
 - [[source-human-approval-queue-bottleneck|사람 승인 대기열의 병목]] - 보안 알림 분류, 대규모 코드 리뷰, 자동 라벨링의 병목 사례와 완화 패턴.
+- [[source-ai-instrumentation-agents|인공지능 계측 에이전트 비교]] - Amplitude 스킬·PR 에이전트, PostHog 마법사, Segment 자동 계측의 입력 시점 차이.

@@ -4,7 +4,7 @@ type: competitor
 status: current
 confidence: high
 created: 2026-07-21
-updated: 2026-07-23
+updated: 2026-07-27
 sources:
   - SRC-20260721-amplitude-data-ampli
   - SRC-20260721-amplitude-official-data-governance
@@ -46,7 +46,7 @@ Amplitude는 트래킹 플랜을 구현 산출물로 바꿔 개발자 실수를 
 
 - Amplitude 고객은 Autocapture·Visual Labeling과 Ampli를 어떤 기준으로 함께 쓰는가?
 - 신규 제품이 Amplitude를 목적지로 삼아 증거를 보낼 수 있는가?
-- `OQ-012`: Amplitude의 AI 기반 계측 에이전트(`amplitude:taxonomy`)는 실제 운영 환경에서 어느 정도 정확도로 이벤트 이름·삽입 위치를 제안하는가? 자율 순회 기반 계측 제안과 경쟁하거나 보완하는 지점은 무엇인가?
+- `OQ-012` (부분 해소, 2026-07-27): Amplitude의 인공지능 기반 계측 에이전트는 어느 정도 정확도로 이벤트 이름·삽입 위치를 제안하는가? 자율 순회 기반 계측 제안과 경쟁하거나 보완하는 지점은 무엇인가? → **경쟁·보완 관계는 확정**됐다(코드 변경분 기반이라 배포된 화면의 누락은 못 본다 → 대체로 보완적, 이벤트 후보 발견 단계만 경쟁). **정확도는 미해소** — 공개 수치가 없다. 자세한 내용은 [[ai-instrumentation-agents|인공지능 계측 에이전트]]를 확인한다.
 
 ## 제품 시사점
 
@@ -57,6 +57,7 @@ Amplitude 고객에게는 “Amplitude Data 대체”보다 “출시 전에 화
 - [[autocapture-and-tag-manager-layer|오토캡처와 태그매니저 계층]] - Visual Labeling과 retrospective 정의
 - [[codegen-and-tracking-plan-workflow|코드 생성과 트래킹 플랜 흐름]] - Ampli wrapper
 - [[automation-opportunity|행동데이터 자동화 기회]] - AI 계측 에이전트의 경쟁 시사점
+- [[ai-instrumentation-agents|인공지능 계측 에이전트]] - 계측 에이전트의 구성·승인 구조와 경쟁 도구 비교
 - [[key-terms|핵심 용어 해설]] - 반복되는 용어 풀이.
 
 ## 출처

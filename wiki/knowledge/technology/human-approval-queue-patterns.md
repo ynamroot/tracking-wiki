@@ -76,6 +76,7 @@ sources:
 
 - [[automation-opportunity|행동데이터 자동화 기회]] - 자동 제안이 만드는 새 병목
 - [[tracking-qa-workflow|트래킹 QA 운영 흐름]] - 품질 검증(QA) 관점의 배포 전 검토 절차와 승인 지점
+- [[ai-instrumentation-agents|인공지능 계측 에이전트]] - 자동 계측 제안이 사람 승인을 구조로 강제하는 실제 사례
 - [[key-terms|핵심 용어 해설]] - 반복되는 용어 풀이.
 
 ## 출처
