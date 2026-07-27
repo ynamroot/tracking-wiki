@@ -4,7 +4,7 @@ type: customer
 status: current
 confidence: medium
 created: 2026-07-21
-updated: 2026-07-23
+updated: 2026-07-27
 sources:
   - SRC-20260721-practitioner-pain-points
   - SRC-20260721-avo-official-data-design
@@ -51,7 +51,7 @@ sources:
 - `OQ-001`: 예산을 쥔 구매자와 초기 챔피언은 누구인가?
 - `OQ-003`: 가치 제안(Value Proposition) 검증에 필요한 고객 인터뷰와 행동 증거 기준은 무엇인가?
 - `OQ-004`: 수동 품질 검증·파손 대응·계측 구현 비용은 얼마인가?
-- `OQ-015`: AI 기반 분석 결과의 신뢰성 우려에 실무자가 쓰는 자동 교차 검증 방법은 무엇인가?
+- `OQ-015` (해소, 2026-07-27): 인공지능 기반 분석 결과의 신뢰성 우려에 업계가 쓰는 자동 교차 검증 방법은 무엇인가? → **진실의 원천 그라운딩 + 결정론적 실행 대조**이며, 여러 후보의 다수결은 1차 방어선이 될 수 없다. 자세한 내용은 [[ai-analytics-trust|인공지능 분석 결과의 신뢰]]를 확인한다.
 
 ## 제품 시사점
 
@@ -62,6 +62,8 @@ sources:
 - [[buyer-and-champion|구매자와 챔피언 가설]] - 역할별 구매 가능성
 - [[tracking-qa-workflow|트래킹 QA 운영 흐름]] - 문제 발생 흐름
 - [[automation-opportunity|행동데이터 자동화 기회]] - 결합 분석·AI 신뢰성 요구의 제품 시사점
+- [[ai-analytics-trust|인공지능 분석 결과의 신뢰]] - 신뢰성 우려에 업계가 쓰는 검증 방법
+- [[behavioral-and-internal-data-fusion|행동데이터와 내부 데이터의 결합]] - 결합 요구를 개인정보 요구 안에서 푸는 방법
 - [[source-pain-point-analysis|자료 요약: 역할별 페인포인트 분석]] - 외부 자료로 보강한 역할별 고통과 사슬 구조
 - [[key-terms|핵심 용어 해설]] - 반복되는 용어 풀이.
 
