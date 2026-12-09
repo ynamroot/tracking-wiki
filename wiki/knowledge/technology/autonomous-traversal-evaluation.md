@@ -4,7 +4,7 @@ type: technology
 status: current
 confidence: high
 created: 2026-07-22
-updated: 2026-07-27
+updated: 2026-07-31
 sources:
   - SRC-20260721-web-agent-eval-benchmarks
   - SRC-20260721-tag-audit-qa-tools
@@ -43,7 +43,7 @@ sources:
 
 ## 미결 질문
 
-- `OQ-008`: 대표적인 화면 변경 데이터셋(dataset)과 평가 기준을 확정해야 한다.
+- `OQ-008`: 대표적인 화면 변경 데이터셋(dataset)과 평가 기준을 확정해야 한다. (2026-07-31 baseline 범위 밖으로 이관 — 시제품 실험으로만 닫히므로 별도 milestone에서 다룬다. 해소된 것이 아니다)
 - 어떤 브라우저 관찰 계층(browser observation layer)을 표준으로 삼을 것인가?
 - `OQ-009` (해소, 2026-07-27): 운영 환경에서 자동 순회가 만드는 합성(봇) 이벤트를 실사용 데이터에서 식별·격리하는 관행과 기준은 무엇인가? → **다층 방어**가 업계 합의다. 자세한 내용은 [[synthetic-traffic-isolation|합성 트래픽 격리 관행]]을 확인한다.
 

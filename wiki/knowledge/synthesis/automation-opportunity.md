@@ -4,7 +4,7 @@ type: synthesis
 status: current
 confidence: medium
 created: 2026-07-21
-updated: 2026-07-27
+updated: 2026-07-31
 sources:
   - SRC-20260721-practitioner-pain-points
   - SRC-20260721-avo
@@ -18,6 +18,8 @@ sources:
   - SRC-20260723-industry-event-governance-practices
   - SRC-20260723-prospect-interview-marketing-stack-review
   - SRC-20260722-prospect-interview-behavior-data-fusion
+  - SRC-20260731-amplitude-usage-survey
+  - SRC-20260731-affiliate-instrumentation-interview
 ---
 
 # 행동데이터 자동화 기회
@@ -38,6 +40,7 @@ sources:
 - GitLab·Wikimedia 같은 실제 엔지니어링 조직은 파일명-이벤트명 강제 일치, CI의 삭제 방지, 필수 보안 검토 같은 기계적 강제로 이벤트 정의 품질을 지킨다. 반대로 Naver Series 사례는 이런 강제 없이 사람 간 협의에만 의존하다 택소노미 전면 재설계라는 실패를 겪었다. <sup>[🔗](#source-10)</sup>
 - 익명화한 잠재 고객 인터뷰에서, 한 조직은 행동데이터를 내부 서비스 데이터(개인정보 포함 가능)와 결합해 분석하려는 요구가 있었지만 외부망(행동 분석 도구)과 내부망(서비스 데이터)이 분리된 현재 구조에서는 이를 이루기 어렵다고 답했다. 기존 accepted Source에는 없던 요구 축이다. <sup>[🔗](#source-11)</sup>
 - 같은 조사에서 다른 조직은 AI를 이용한 분석 시도가 있었지만 결과 신뢰성(할루시네이션 우려) 때문에 사람이 직접 교차 검증하는 절차를 병행한다고 답했다 — "AI가 인사이트를 해석해 준다"는 가치 제안이 그 자체로 신뢰 문제를 새로 만들 수 있음을 보여준다. <sup>[🔗](#source-12)</sup>
+- 내부 담당자 설문 3건은 자동화 임팩트의 조직별 편차를 보여준다. 세 응답 모두 새 이벤트 정의부터 확인까지 당일~2일이었고 데이터 신뢰 평균도 4.33/5여서 이미 안정된 조직에는 즉시 절감할 고통이 작을 수 있다. 반면 별도 계열사 인터뷰는 설계·코드 삽입·변경 대응을 높은 공수로 지목했다. <sup>[🔗](#source-13)</sup> <sup>[🔗](#source-14)</sup>
 
 ## 작동 방식
 
@@ -61,11 +64,11 @@ sources:
 ## 미결 질문
 
 - `OQ-002`: 첫 최소기능제품(MVP)이 낼 성과를 선택해야 한다.
-- `OQ-005`: 요소 지문 정확도와 안전 기준이 필요하다.
-- `OQ-008`: 평가 데이터셋이 필요하다.
+- `OQ-005`: 요소 지문 정확도와 안전 기준이 필요하다. (2026-07-31 baseline 범위 밖으로 이관 — 시제품 실험으로만 닫힌다)
+- `OQ-008`: 평가 데이터셋이 필요하다. (2026-07-31 baseline 범위 밖으로 이관)
 - `OQ-011` (해소, 2026-07-27): 자동 발견·초안 생성에서 사람 승인 대기열이 새 병목이 되는 규모는 어떠한가? → 대기열이 차면 사람은 무시하기 시작하고, 해법은 **자동 통과 기준을 만들어 사람에게 예외만 보내는 것**이다. 근거는 인접 도메인이고 트래킹 특화 처리량 수치는 공백이다. 자세한 내용은 [[human-approval-queue-patterns|사람 승인 대기열 패턴]]을 확인한다.
 - `OQ-012` (부분 해소, 2026-07-27): Amplitude의 인공지능 기반 계측 에이전트가 실제로 어느 정도 정확도를 내는가? → 경쟁·보완 관계는 확정됐고(코드 변경분 기반이라 배포된 화면의 누락은 못 본다), **정확도는 공개 수치가 없어 미해소**다. 자세한 내용은 [[ai-instrumentation-agents|인공지능 계측 에이전트]]를 확인한다.
-- `OQ-013`: GitLab·Wikimedia 수준의 지속적 통합(CI) 강제를 상용 트래킹 플랜 도구를 쓰는 조직에도 이식할 수 있는지 확인해야 한다.
+- `OQ-013` (해소, 2026-07-24): GitLab·Wikimedia 수준의 지속적 통합(CI) 강제를 상용 트래킹 플랜 도구를 쓰는 조직에도 이식할 수 있는가? → **부분 이식 가능**하다. 기계적 강제·소유권 등급·삭제 보호라는 원리는 도구와 무관하게 옮겨지지만, 파일명과 이벤트명을 일치시키는 강제 같은 구체 방식은 스키마 정의가 조직이 소유한 저장소에 있을 때만 성립한다. 자세한 내용은 [[industry-event-governance-practices|실운영 조직의 이벤트 계측 거버넌스 사례]]를 확인한다.
 - `OQ-014` (해소, 2026-07-27): 행동데이터와 내부 서비스·비즈니스 데이터의 결합 분석을 개인정보·보안 요구를 지키며 구현하는 방법은 무엇인가? → **원본 개인정보를 내보내지 않고 결정적 가명화 키로 데이터 창고 안에서 붙인다.** 정책적 갈림길은 결합 주체다. 자세한 내용은 [[behavioral-and-internal-data-fusion|행동데이터와 내부 데이터의 결합]]을 확인한다.
 - `OQ-015` (해소, 2026-07-27): 인공지능 기반 분석 결과의 신뢰성 우려에 업계가 쓰는 자동 교차 검증 방법은 무엇인가? → **진실의 원천 그라운딩 + 결정론적 실행 대조**이며, 여러 후보의 다수결은 1차 방어선이 될 수 없다. 자세한 내용은 [[ai-analytics-trust|인공지능 분석 결과의 신뢰]]를 확인한다.
 
@@ -83,6 +86,7 @@ sources:
 - [[behavioral-data-practitioners|행동데이터 운영 실무자]] - 잠재 고객 인터뷰의 원 고통 지도
 - [[key-terms|핵심 용어 해설]] - 반복 용어 풀이
 - [[research-confidence-map|연구 신뢰도 지도]] - 검증 수준
+- [[internal-interview-automation-impact|내부 인터뷰로 본 행동데이터 수집 자동화의 임팩트]] - 조직별 편차와 정량 검증 기준
 
 ## 출처
 
@@ -98,3 +102,5 @@ sources:
 - <a id="source-8"></a>[[source-commercial-tools-official-docs|자료 요약: 상용 도구 공식 문서 보강]] - `SRC-20260722-commercial-tools-official-docs`
 - <a id="source-11"></a>[[source-prospect-interview-behavior-data-fusion|자료 요약: 잠재 고객 인터뷰 — 행동데이터와 내부 서비스 데이터 결합 요구]] - `SRC-20260722-prospect-interview-behavior-data-fusion`
 - <a id="source-12"></a>[[source-prospect-interview-marketing-stack-review|자료 요약: 잠재 고객 인터뷰 — 마케팅·분석 SaaS 스택 현황]] - `SRC-20260723-prospect-interview-marketing-stack-review`
+- <a id="source-13"></a>[[source-amplitude-usage-survey|자료 요약: 내부 담당자 Amplitude 사용 실태 설문]] - `SRC-20260731-amplitude-usage-survey`
+- <a id="source-14"></a>[[source-affiliate-instrumentation-interview|자료 요약: 익명 계열사 인터뷰 — 수집 설계와 변경 대응 공수]] - `SRC-20260731-affiliate-instrumentation-interview`
